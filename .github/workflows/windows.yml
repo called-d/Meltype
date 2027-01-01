@@ -98,7 +98,8 @@ jobs:
           mozc_commit="$(tr -d ' \r\n' < native/mozc/MOZC_COMMIT)"
           mozc_dir="$src_root/mozc-data/$mozc_commit"
           mkdir -p "$mozc_dir"
-          git -C "$mozc_dir" init -q
+          # Git 3.0 から新しいリポジトリの既定が SHA-256 になり、SHA-1 の Mozc を fetch できないので、形式を指定する
+          git -C "$mozc_dir" init -q --object-format=sha1
           git -C "$mozc_dir" remote add origin https://github.com/google/mozc.git
           git -C "$mozc_dir" config core.sparseCheckout true
           printf 'src/data/\n' > "$mozc_dir/.git/info/sparse-checkout"
@@ -173,7 +174,8 @@ jobs:
           mozc_commit="$(tr -d ' \r\n' < native/mozc/MOZC_COMMIT)"
           mozc_dir="$src_root/mozc-data/$mozc_commit"
           mkdir -p "$mozc_dir"
-          git -C "$mozc_dir" init -q
+          # Git 3.0 から新しいリポジトリの既定が SHA-256 になり、SHA-1 の Mozc を fetch できないので、形式を指定する
+          git -C "$mozc_dir" init -q --object-format=sha1
           git -C "$mozc_dir" remote add origin https://github.com/google/mozc.git
           git -C "$mozc_dir" config core.sparseCheckout true
           printf 'src/data/\n' > "$mozc_dir/.git/info/sparse-checkout"

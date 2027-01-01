@@ -28,7 +28,8 @@ def fetch_sources(sources: Path, commit: str) -> tuple[Path, Path]:
         if mozc_dir.exists():
             shutil.rmtree(mozc_dir)
         mozc_dir.mkdir(parents=True)
-        run("git", "init", "--quiet", str(mozc_dir))
+        # Git 3.0 から新しいリポジトリの既定が SHA-256 になり、SHA-1 の Mozc を fetch できないので、形式を指定する
+        run("git", "init", "--quiet", "--object-format=sha1", str(mozc_dir))
         run("git", "-C", str(mozc_dir), "remote", "add", "origin", "https://github.com/google/mozc.git")
         run("git", "-C", str(mozc_dir), "config", "core.sparseCheckout", "true")
         sparse_checkout = mozc_dir / ".git/info/sparse-checkout"

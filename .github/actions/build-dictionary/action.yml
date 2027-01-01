@@ -43,7 +43,8 @@ runs:
         if [[ ! -d "$mozc_dir/src/data/dictionary_oss" ]]; then
           rm -rf "$mozc_dir"
           mkdir -p "$mozc_dir"
-          git -C "$mozc_dir" init -q
+          # Git 3.0 から新しいリポジトリの既定が SHA-256 になり、SHA-1 の Mozc を fetch できないので、形式を指定する
+          git -C "$mozc_dir" init -q --object-format=sha1
           git -C "$mozc_dir" remote add origin https://github.com/google/mozc.git
           git -C "$mozc_dir" config core.sparseCheckout true
           printf 'src/data/\n' > "$mozc_dir/.git/info/sparse-checkout"
